@@ -5,12 +5,18 @@ import { remark } from 'remark';
 import html from 'remark-html';
 // 获取当前工作目录下posts文件夹的路径
 const postsDirectory = path.join(process.cwd(), 'posts')
-
+// 1. 定义 Post 的数据结构
+interface PostData {
+    id: string;
+    date?: string | undefined;
+    title?: string;
+    [key: string]: any; // 允许其他可能的 Markdown 元数据
+}
 
 export function getSortedPostsData() {
     // Get file names under /posts
     const fileNames = fs.readdirSync(postsDirectory)
-    const allPostsData = fileNames.map(fileName => {
+    const allPostsData: PostData[] = fileNames.map(fileName => {
         // Remove ".md" from file name to get id
         const id = fileName.replace(/\.md$/, '')
 
@@ -29,7 +35,7 @@ export function getSortedPostsData() {
     })
     // Sort posts by date
     return allPostsData.sort((a, b) => {
-        if (a.date < b.date) {
+        if ((a.date ?? '') < (b.date ?? '')) {
             return 1
         } else {
             return -1
@@ -75,7 +81,7 @@ export function getAllPostIds() {
 //         ...matterResult.data
 //     }
 // }
-export async function getPostData(id: string) {
+export async function getPostData(id: any) {
     // ... 读取文件代码 ...
     const fullPath = path.join(postsDirectory, `${id}.md`)
     const fileContents = fs.readFileSync(fullPath, 'utf8')
