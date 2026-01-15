@@ -22,8 +22,12 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // children是从page里获取到的
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      {/* suppressHydrationWarning 是一个专门用来
+      处理“服务端渲染 (SSR)”与“客户端渲染 (CSR)”内容不一致的属性。 */}
+      <head />
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >

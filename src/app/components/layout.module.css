@@ -1,0 +1,36 @@
+/* css文件必须以module.css结尾，表示这是一个CSS模块文件。
+CSS模块文件中的类名是局部作用域的，默认不会污染全局命名空间。 */
+
+.container {
+    max-width: 36rem;
+    padding: 0 1rem;
+    margin: 3rem auto 6rem;
+    font-weight: 600;
+}
+
+/* 让 .container 内部的所有子元素，
+都强制放弃它们自己的字重，转而继承父容器（.container）的字重 */
+.container * {
+    font-weight: inherit;
+}
+
+
+.header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.headerImage {
+    width: 6rem;
+    height: 6rem;
+}
+
+.headerHomeImage {
+    width: 8rem;
+    height: 8rem;
+}
+
+.backToHome {
+    margin: 3rem 0 0;
+}
